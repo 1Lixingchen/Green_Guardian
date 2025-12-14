@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}中国珍稀濒危植物信息可视化平台{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/base.css') }}">
+    {% block extra_css %}{% endblock %}
+</head>
+<body>
+    <header>
+        <div class="header-container">
+            <div class="logo">
+                <a href="{{ url_for('index') }}">
+                    <img src="{{ url_for('static', filename='images/index/profile.png') }}" alt="平台logo">
+                    <h1>濒危植物全息数据库与可视化系统</h1>
+                </a>
+            </div>
+            <nav class="main-nav">
+                <ul>
+                    <li><a href="{{ url_for('index') }}" {% if request.endpoint == 'index' %}class="active"{% endif %}>首页</a></li>
+                    <li><a href="{{ url_for('plants') }}" {% if request.endpoint == 'plants' %}class="active"{% endif %}>植物目录</a></li>
+                    <li><a href="{{ url_for('visualization') }}" {% if request.endpoint == 'visualization' %}class="active"{% endif %}>数据可视化</a></li>
+                    <li><a href="{{ url_for('map') }}" {% if request.endpoint == 'map' %}class="active"{% endif %}>分布地图</a></li>
+                    <li><a href="{{ url_for('ai_qa') }}" {% if request.endpoint == 'ai_qa' %}class="active"{% endif %}>植物问答</a></li>
+                    <li><a href="{{ url_for('about') }}" {% if request.endpoint == 'about' %}class="active"{% endif %}>关于平台</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <div class="footer-container">
+            <div class="footer-info">
+                <p>中国珍稀濒危植物信息可视化平台 &copy; 2025</p>
+                <p>数据来源：国家重点保护植物名录</p>
+            </div>
+            <div class="footer-links">
+                <a href="{{ url_for('about') }}#contact">联系我们</a>
+                <a href="{{ url_for('about') }}#data-source">数据来源</a>
+                <a href="{{ url_for('about') }}#copyright">版权声明</a>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/base.js') }}"></script>
+    {% block extra_js %}{% endblock %}
+</body>
+</html> 

@@ -1,0 +1,394 @@
+/* 地图页面样式 */
+.map-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.map-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.map-header h2 {
+    font-size: 2.2rem;
+    color: var(--primary-dark);
+    margin-bottom: 0.5rem;
+}
+
+.map-header p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+/* 地图控制部分 */
+.map-controls {
+    background-color: white;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.control-group {
+    margin: 0.5rem;
+}
+
+.control-group label {
+    margin-right: 0.5rem;
+    color: var(--text-muted);
+}
+
+.control-group select {
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+    background-color: white;
+    font-family: var(--font-family);
+    color: var(--text-dark);
+}
+
+.map-legend {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.legend-title {
+    color: var(--text-muted);
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.legend-color {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+}
+
+.legend-color.level-1 {
+    background-color: #c62828; /* 深红色，一级保护植物 */
+}
+
+.legend-color.level-2 {
+    background-color: #1565c0; /* 深蓝色，二级保护植物 */
+}
+
+/* 添加总体珍稀植物的图例颜色 */
+.legend-color.all {
+    background-color: #2e7d32; /* 绿色，所有珍稀植物 */
+}
+
+/* 主地图区域 */
+.main-map-wrapper {
+    display: grid;
+    grid-template-columns: 7fr 3fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.main-map {
+    height: 600px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: box-shadow 0.3s ease;
+}
+
+.main-map:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.map-info-panel {
+    background-color: white;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.map-info-panel:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.map-info-panel h3 {
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.info-content p {
+    margin-bottom: 1rem;
+    color: var(--text-muted);
+}
+
+.stat-row {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    margin-bottom: 1.5rem;
+}
+
+.stat-item {
+    width: 30%;
+    text-align: center;
+}
+
+.stat-label {
+    display: block;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 0.25rem;
+}
+
+.stat-value {
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--primary-color);
+}
+
+.region-plants-preview {
+    border-top: 1px solid var(--border-color);
+    padding-top: 1.5rem;
+}
+
+/* 分布热点区域 */
+.distribution-highlights {
+    background-color: white;
+    border-radius: 8px;
+    padding: 2rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.distribution-highlights h3 {
+    color: var(--primary-dark);
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.highlights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+.region-card {
+    background-color: var(--background-light);
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.region-card h4 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+}
+
+.region-stats {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.stat {
+    text-align: center;
+}
+
+.stat-number {
+    font-size: 1.5rem;
+    font-weight: 500;
+    color: var(--primary-color);
+    display: block;
+}
+
+.stat-label {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.region-card p {
+    margin-bottom: 1rem;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+.btn-highlight {
+    padding: 0.5rem 1rem;
+    background-color: var(--primary-light);
+    color: white;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: var(--font-family);
+    transition: background-color 0.3s ease;
+}
+
+.btn-highlight:hover {
+    background-color: var(--primary-color);
+}
+
+/* 响应式调整 */
+@media (max-width: 992px) {
+    .main-map-wrapper {
+        grid-template-columns: 1fr;
+    }
+    
+    .main-map {
+        height: 450px;
+    }
+    
+    .stat-item {
+        width: 100%;
+        margin-bottom: 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .map-controls {
+        justify-content: center;
+    }
+    
+    .main-map-wrapper {
+        grid-template-columns: 1fr;
+    }
+    
+    .highlights-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 地区特有植物列表样式 */
+.region-plant-list {
+    list-style: none;
+    padding: 0;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.region-plant-list li {
+    margin-bottom: 8px;
+    padding: 8px;
+    background-color: rgba(46, 125, 50, 0.05);
+    border-radius: 4px;
+    transition: background-color 0.3s ease;
+}
+
+.region-plant-list li:hover {
+    background-color: rgba(46, 125, 50, 0.1);
+}
+
+.region-plant-list a {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--text-dark);
+}
+
+.region-plant-list .protection-level {
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+/* 增加信息面板动画效果 */
+.map-info-panel {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.map-info-panel:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* 地图提示框样式 */
+.map-tooltip {
+    font-family: var(--font-family);
+}
+
+.map-tooltip h4 {
+    font-size: 16px;
+    margin: 0 0 8px 0;
+    color: var(--primary-dark);
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 5px;
+}
+
+.map-tooltip p {
+    margin: 0 0 10px 0;
+    font-size: 14px;
+}
+
+.tooltip-plants {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+}
+
+.tooltip-plant {
+    width: 80px;
+    text-align: center;
+}
+
+.tooltip-plant img {
+    width: 70px;
+    height: 70px;
+    object-fit: cover;
+    border-radius: 4px;
+    border: 1px solid var(--border-color);
+}
+
+.tooltip-plant span {
+    display: block;
+    font-size: 12px;
+    margin-top: 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* 雷达图部分样式 */
+.radar-charts-section {
+    margin-top: 3rem;
+    background-color: white;
+    border-radius: 8px;
+    padding: 2rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.radar-charts-section h3 {
+    color: var(--primary-dark);
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.radar-charts-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.radar-chart {
+    height: 400px;
+    background-color: var(--background-light);
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+/* 响应式调整 */
+@media (max-width: 992px) {
+    .radar-charts-container {
+        grid-template-columns: 1fr;
+    }
+} 

@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block title %}首页 - 濒危植物全息数据库与可视化系统{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/index.css') }}">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/lunbo.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="hero-section">
+    <div class="hero-content">
+        <h2>守护绿色生命，传承自然遗产</h2>
+        <p>中国珍稀濒危植物信息可视化平台致力于提供全面、准确的珍稀植物信息，帮助推动生物多样性保护。</p>
+        <a href="{{ url_for('plants') }}" class="btn-primary">浏览植物目录</a>
+    </div>
+</div>
+
+<div class="statistics-section">
+    <h2>保护现状概览</h2>
+    <div class="stats-container">
+        <div class="stat-card">
+            <div class="stat-number">{{ total_plants }}</div>
+            <div class="stat-description">收录植物总数</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">{{ level_one_count }}</div>
+            <div class="stat-description">国家一级保护植物</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">{{ level_two_count }}</div>
+            <div class="stat-description">国家二级保护植物</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-number">{{ family_count }}</div>
+            <div class="stat-description">覆盖科属数量</div>
+        </div>
+    </div>
+</div>
+
+<div class="featured-plants">
+    <h2>精选珍稀植物</h2>
+    <div class="plants-accordion">
+        {% if featured_plants %}
+        <!-- 植物数据调试信息 -->
+        <div class="debug-info" style="display: none;">
+            <pre>{{ featured_plants|tojson }}</pre>
+        </div>
+        {% endif %}
+        {% for plant in featured_plants[:6] %}
+        <div class="accordion-box">
+            <img src="{{ plant.photo or url_for('static', filename='images/plant-placeholder.jpg') }}" 
+                 alt="{{ plant.chinese_name }}"
+                 data-photo="{{ plant.photo }}"
+                 >
+            <span class="protection-level level-{{ plant.protection_level }}">{{ plant.protection_level }}</span>
+            <div class="plant-label">
+                <h3>{{ plant.chinese_name }}</h3>
+                <p class="latin-name">{{ plant.latin_name }}</p>
+                <a href="{{ url_for('plant_detail', plant_id=plant.id) }}" class="plant-link">了解更多</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    <div class="view-more">
+        <a href="{{ url_for('plants') }}" class="btn-secondary">查看更多植物</a>
+    </div>
+</div>
+
+<div class="vis-preview">
+    <h2>数据可视化预览</h2>
+    
+    <div class="carousel-container">
+        <div class="carousel">
+            <div class="carousel-items">
+                <div class="carousel-item">
+                    <img src="{{ url_for('static', filename='images/index/p1.png') }}" alt="数据可视化1">
+                    <div class="item-title">保护级别分布</div>
+                </div>
+                <div class="carousel-item">
+                    <img src="{{ url_for('static', filename='images/index/p2.png') }}" alt="数据可视化2">
+                    <div class="item-title">物种海拔区间分布</div>
+                </div>
+                <div class="carousel-item">
+                    <img src="{{ url_for('static', filename='images/index/p3.png') }}" alt="数据可视化3">
+                    <div class="item-title">科属分布情况</div>
+                </div>
+                <div class="carousel-item">
+                    <img src="{{ url_for('static', filename='images/index/p4.png') }}" alt="数据可视化4">
+                    <div class="item-title">植物特征词云</div>
+                </div>
+                <div class="carousel-item">
+                    <img src="{{ url_for('static', filename='images/index/p5.png') }}" alt="数据可视化5">
+                    <div class="item-title">珍稀濒危植物分布地图</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="view-more">
+        <div class="carousel-controls">
+            <button class="carousel-prev">↑</button>
+            <button class="carousel-next">↓</button>
+        </div>
+        <a href="{{ url_for('visualization') }}" class="btn-secondary">探索完整数据可视化</a>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<script src="{{ url_for('static', filename='js/index.js') }}"></script>
+<script src="{{ url_for('static', filename='js/lunbo.js') }}"></script>
+{% endblock %} 

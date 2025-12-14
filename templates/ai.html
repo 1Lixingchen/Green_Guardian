@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block title %}植物智能问答 - 中国珍稀濒危植物信息可视化平台{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/ai.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="ai-container">
+    <div class="ai-header">
+        <h1>植物智能问答</h1>
+        <p>向我提问关于中国珍稀濒危植物的任何问题，我将为您提供专业解答</p>
+    </div>
+    
+    <div class="chat-container">
+        <div class="chat-messages" id="chatMessages">
+            <div class="message ai-message">
+                <div class="message-avatar">
+                    <img src="{{ url_for('static', filename='images/plant-ai-avatar.png') }}" alt="AI">
+                </div>
+                <div class="message-content">
+                    <p>您好！我是植物智能助手，很高兴为您提供关于中国珍稀濒危植物的咨询服务。请问有什么可以帮助您的吗？</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="chat-input">
+            <textarea id="userInput" placeholder="请输入您的问题..." rows="3"></textarea>
+            <button id="sendButton" class="send-btn">
+                <span>发送</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+                    <path d="M15.964.686a.5.5 0 0 0-.65-.65L.767 5.855H.766l-.452.18a.5.5 0 0 0-.082.887l.41.26.001.002 4.995 3.178 3.178 4.995.002.002.26.41a.5.5 0 0 0 .886-.083l6-15Zm-1.833 1.89L6.637 10.07l-.215-.338a.5.5 0 0 0-.154-.154l-.338-.215 7.494-7.494 1.178-.471-.47 1.178Z"/>
+                </svg>
+            </button>
+        </div>
+    </div>
+    
+    <div class="ai-tips">
+        <h3>您可以尝试问我：</h3>
+        <div class="tip-buttons">
+            <button class="tip-btn" data-question="请介绍一下中国的国家一级保护植物有哪些？">请介绍一下中国的国家一级保护植物有哪些？</button>
+            <button class="tip-btn" data-question="珙桐的主要特征是什么？它为什么被称为'活化石'？">珙桐的主要特征是什么？它为什么被称为"活化石"？</button>
+            <button class="tip-btn" data-question="中国特有的珍稀植物主要分布在哪些地区？">中国特有的珍稀植物主要分布在哪些地区？</button>
+            <button class="tip-btn" data-question="如何保护野生濒危植物？普通人可以做些什么？">如何保护野生濒危植物？普通人可以做些什么？</button>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/ai.js') }}"></script>
+{% endblock %}

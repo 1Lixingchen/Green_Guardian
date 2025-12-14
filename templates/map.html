@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+
+{% block title %}分布地图 - 中国珍稀濒危植物信息可视化平台{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/map.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="map-container">
+    <div class="map-header">
+        <h2>珍稀濒危植物分布地图</h2>
+        <p>探索中国各地区珍稀濒危植物的地理分布情况</p>
+    </div>
+
+    <div class="map-controls">
+        <div class="control-group">
+            <label for="map-filter">显示类型:</label>
+            <select id="map-filter">
+                <option value="all">所有植物</option>
+                <option value="level-1">一级保护植物</option>
+                <option value="level-2">二级保护植物</option>
+            </select>
+        </div>
+        
+        <div class="control-group">
+            <label for="family-filter">按科属筛选:</label>
+            <select id="family-filter">
+                <option value="">全部科属</option>
+                {% for family in families %}
+                <option value="{{ family }}">{{ family }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        
+        <div class="map-legend">
+            <span class="legend-title">图例:</span>
+            <div class="legend-item">
+                <span class="legend-color all"></span>
+                <span>所有珍稀植物</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color level-1"></span>
+                <span>一级保护植物</span>
+            </div>
+            <div class="legend-item">
+                <span class="legend-color level-2"></span>
+                <span>二级保护植物</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="main-map-wrapper">
+        <div id="china-map" class="main-map"></div>
+        <div class="map-info-panel">
+            <h3 id="region-name">全国概览</h3>
+            <div class="info-content" id="region-info">
+                <p>点击地图查看各省区详细信息</p>
+                <div class="stat-row">
+                    <div class="stat-item">
+                        <span class="stat-label">收录植物:</span>
+                        <span class="stat-value" id="total-count">{{ total_plants }}</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">一级保护:</span>
+                        <span class="stat-value" id="level-1-count">{{ level_one_count }}</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-label">二级保护:</span>
+                        <span class="stat-value" id="level-2-count">{{ level_two_count }}</span>
+                    </div>
+                </div>
+                <div class="region-plants-preview" id="region-plants">
+                    <p>选择省份查看该地区特有植物</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 添加雷达图部分 -->
+    <div class="radar-charts-section">
+        <h3>各地区保护植物分布雷达图</h3>
+        <div class="radar-charts-container">
+            <div class="radar-chart" id="level-one-radar"></div>
+            <div class="radar-chart" id="level-two-radar"></div>
+        </div>
+    </div>
+
+    <div class="distribution-highlights">
+        <h3>分布热点地区</h3>
+        <div class="highlights-grid">
+            {% for region in hotspot_regions %}
+            <div class="region-card">
+                <h4>{{ region.name }}</h4>
+                <div class="region-stats">
+                    <div class="stat">
+                        <span class="stat-number">{{ region.plant_count }}</span>
+                        <span class="stat-label">珍稀植物数量</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">{{ region.endemic_count }}</span>
+                        <span class="stat-label">特有种数量</span>
+                    </div>
+                </div>
+                <p>{{ region.description }}</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts/map/js/china.js"></script>
+<script src="{{ url_for('static', filename='js/map.js') }}"></script>
+{% endblock %} 

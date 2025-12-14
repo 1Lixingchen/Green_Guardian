@@ -1,0 +1,125 @@
+.carousel-container {
+    display: flex;
+    align-items: center;
+    position: relative;
+    padding: 0px 0;
+    margin: 0 auto;
+    max-width: 1000px;
+}
+
+.carousel {
+    position: relative;
+    width: 100%;
+    height: 350px;
+    padding-top: 0;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.carousel-arrows {
+    display: none;
+}
+
+.carousel-controls {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 15px;
+}
+
+.carousel-prev,
+.carousel-next {
+    margin: 0 10px;
+    padding: 5px;
+    width: 40px;
+    height: 40px;
+    border: 2px solid var(--primary-color);
+    border-radius: 50%;
+    background-color: white;
+    color: var(--primary-color);
+    transition: .3s;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.carousel-prev:hover,
+.carousel-next:hover {
+    background-color: var(--primary-color);
+    color: white;
+    transform: scale(1.1);
+}
+
+.carousel-items {
+    width: 520px;
+    height: 210px;
+    position: absolute;
+    transform-style: preserve-3d;
+    transition: 1s;
+}
+
+.carousel-item {
+    position: absolute;
+    width: 520px;
+    height: 200px;
+    border: 2px solid white;
+    border-radius: 10px;
+    overflow: hidden;
+    opacity: .7;
+    background-color: white;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.carousel-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.carousel-item.selected {
+    border-color: var(--primary-color);
+    border-width: 5px;
+    opacity: 1;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+}
+
+.carousel-item .item-title {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(255, 255, 255, 0.8);
+    padding: 10px;
+    font-weight: bold;
+    text-align: center;
+}
+
+.carousel-prev {
+    transform: rotate(270deg);
+}
+
+.carousel-next {
+    transform: rotate(270deg);
+}
+
+@media (max-width: 768px) {
+    .carousel {
+        height: 300px;
+    }
+    
+    .carousel-item {
+        width: 300px;
+        height: 150px;
+    }
+    
+    .carousel-controls {
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .carousel-prev,
+    .carousel-next {
+        margin: 0 5px;
+    }
+}

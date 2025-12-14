@@ -1,0 +1,131 @@
+{% extends "base.html" %}
+
+{% block title %}植物目录 - 中国珍稀濒危植物信息可视化平台{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/plants.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="plants-container">
+    <div class="plants-header">
+        <h2>国家重点保护植物目录</h2>
+        <p>本平台收录了国家重点保护植物名录中的珍稀濒危植物信息，包括形态特征、生长环境和地理分布等详细数据，共计收录 {{ total_plants }} 种植物。</p>
+    </div>
+
+    <div class="filter-section">
+        <div class="search-box">
+            <input type="text" id="search-input" placeholder="搜索植物名称、科属..." value="{{ search_term }}">
+            <button id="search-btn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </button>
+        </div>
+        
+        <div class="filters">
+            <div class="filter-group">
+                <label for="protection-level">保护级别:</label>
+                <select id="protection-level">
+                    <option value="">全部</option>
+                    <option value="Ⅰ级" {% if level == 'Ⅰ级' %}selected{% endif %}>国家一级保护</option>
+                    <option value="Ⅱ级" {% if level == 'Ⅱ级' %}selected{% endif %}>国家二级保护</option>
+                </select>
+            </div>
+            
+            <div class="filter-group">
+                <label for="family-filter">科属:</label>
+                <select id="family-filter">
+                    <option value="">全部</option>
+                    {% for family_name in families %}
+                    <option value="{{ family_name }}" {% if family == family_name %}selected{% endif %}>{{ family_name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+        
+        <div class="view-toggle">
+            <button class="view-btn active" data-view="table">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <line x1="3" y1="9" x2="21" y2="9"></line>
+                    <line x1="3" y1="15" x2="21" y2="15"></line>
+                </svg>
+            </button>
+            <button class="view-btn" data-view="grid">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="3" width="7" height="7"></rect>
+                    <rect x="14" y="14" width="7" height="7"></rect>
+                    <rect x="3" y="14" width="7" height="7"></rect>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <div class="plants-list">
+        <table id="plants-table">
+            <thead>
+                <tr>
+                    <th>中文名称</th>
+                    <th>拉丁名</th>
+                    <th>科属</th>
+                    <th>保护级别</th>
+                    <th>分布区域</th>
+                    <th>详情</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for plant in plants %}
+                <tr data-photo="{{ plant.photo }}">
+                    <td>{{ plant.chinese_name }}</td>
+                    <td><em>{{ plant.latin_name }}</em></td>
+                    <td>{{ plant.family }}</td>
+                    <td><span class="protection-level level-{{ plant.protection_level }}">{{ plant.protection_level }}</span></td>
+                    <td>{% if plant.distribution %}{{ plant.distribution|truncate(30) }}{% else %}{% endif %}</td>
+                    <td><a href="{{ url_for('plant_detail', plant_id=plant.id) }}" class="detail-link">查看详情</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    
+    <div class="plants-grid">
+        {% for plant in plants %}
+        <div class="plant-card">
+            <div class="plant-card-img">
+                <img src="{{ plant.photo or url_for('static', filename='images/plant-placeholder.jpg') }}" 
+                     alt="{{ plant.chinese_name }}">
+            </div>
+            <div class="plant-card-content">
+                <h3 class="plant-card-title">{{ plant.chinese_name }}</h3>
+                <p class="plant-card-latin">{{ plant.latin_name }}</p>
+                <p class="plant-card-family">科属: {{ plant.family }}</p>
+                <p class="plant-card-level">保护级别: <span class="protection-level level-{{ plant.protection_level }}">{{ plant.protection_level }}</span></p>
+                <a href="{{ url_for('plant_detail', plant_id=plant.id) }}" class="plant-card-link">查看详情</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <div class="pagination">
+        {% if page > 1 %}
+        <a href="{{ url_for('plants', page=page-1, **args_without_page) }}" class="page-link">上一页</a>
+        {% endif %}
+        
+        {% for p in range(page_start, page_end) %}
+        <a href="{{ url_for('plants', page=p, **args_without_page) }}" 
+           class="page-link number-page {% if p == page %}active{% endif %}">{{ p }}</a>
+        {% endfor %}
+        
+        {% if page < total_pages %}
+        <a href="{{ url_for('plants', page=page+1, **args_without_page) }}" class="page-link">下一页</a>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/plants.js') }}"></script>
+{% endblock %} 

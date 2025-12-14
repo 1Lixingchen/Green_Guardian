@@ -1,0 +1,281 @@
+/* 首页样式 */
+.hero-section {
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('../images/hero-bg.jpg');
+    background-size: cover;
+    background-position: center;
+    color: white;
+    text-align: center;
+    padding: 6rem 1rem;
+}
+
+.hero-content {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.hero-content h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.hero-content p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    opacity: 0.9;
+}
+
+/* 统计部分 */
+.statistics-section {
+    padding: 4rem 1rem;
+    background-color: var(--background-white);
+    text-align: center;
+}
+
+.statistics-section h2 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    color: var(--primary-dark);
+}
+
+.stats-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.stat-card {
+    background-color: var(--background-light);
+    border-radius: 8px;
+    padding: 2rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 220px;
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.stat-description {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+/* 精选植物部分 - 手风琴样式 */
+.featured-plants {
+    padding: 4rem 1rem;
+    background-color: var(--background-light);
+    text-align: center;
+}
+
+.featured-plants h2 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    color: var(--primary-dark);
+}
+
+.plants-accordion {
+    width: 90%;
+    height: 400px;
+    display: flex;
+    max-width: 1200px;
+    margin: 0 auto 2rem;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.accordion-box {
+    flex: 1;
+    position: relative;
+    cursor: pointer;
+    transition: flex 0.5s ease, box-shadow 0.3s ease;
+    flex-basis: 15%;
+    overflow: hidden;
+    background-color: #fff;
+    border: 1px solid rgba(0,0,0,0.1);
+}
+
+/* 悬停时的样式变化 */
+.accordion-box:hover, .accordion-box.active {
+    flex-basis: 40%;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+}
+
+.accordion-box > img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.accordion-box:hover > img, .accordion-box.active > img {
+    transform: scale(1.1);
+}
+
+/* 确保信息标签在悬停时正确显示 */
+.plant-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background-color: rgba(255, 255, 255, 0.8);
+    padding: 10px;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.accordion-box:hover .plant-label, .accordion-box.active .plant-label {
+    transform: translateY(0);
+    opacity: 1;
+}
+
+/* 保护级别标签样式调整 */
+.accordion-box .protection-level {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-weight: bold;
+    z-index: 2;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.plant-label h3 {
+    font-size: 1.2rem;
+    margin-bottom: 0.2rem;
+}
+
+.latin-name {
+    font-style: italic;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.view-more {
+    margin-top: 2rem;
+}
+
+/* 响应式调整 */
+@media (max-width: 768px) {
+    .hero-content h2 {
+        font-size: 2rem;
+    }
+    
+    .stat-card {
+        width: 100%;
+        max-width: 280px;
+    }
+    
+    .plants-accordion {
+        height: auto;
+        flex-direction: column;
+    }
+    
+    .accordion-box {
+        height: 200px;
+        margin: 10px 0;
+    }
+    
+    .accordion-box:hover {
+        flex-basis: auto;
+        height: 300px;
+    }
+}
+
+/* 添加可视化预览部分样式 */
+.vis-preview {
+    padding: 4rem 1rem;
+    background-color: var(--background-white);
+    text-align: center;
+}
+
+.vis-preview h2 {
+    font-size: 2rem;
+    margin-bottom: 2rem;
+    color: var(--primary-dark);
+}
+
+.vis-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2rem;
+    max-width: 1200px;
+    margin: 0 auto 2rem;
+}
+
+.vis-card {
+    background-color: var(--background-light);
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    flex: 1;
+    min-width: 300px;
+}
+
+.vis-card h3 {
+    margin-bottom: 1rem;
+    color: var(--primary-color);
+}
+
+.chart {
+    height: 300px;
+    width: 100%;
+}
+
+/* 添加缺失的保护级别样式 */
+.level-Ⅰ级 {
+    background-color: var(--danger-color);
+    color: white;
+}
+
+.level-Ⅱ级 {
+    background-color: var(--secondary-color);
+    color: var(--text-dark);
+}
+
+/* 手风琴状态样式 */
+.accordion-box.active {
+    flex-basis: 40%;
+}
+
+.accordion-box:not(.active) {
+    flex-basis: 15%;
+}
+
+.accordion-box .plant-link {
+    margin-top: 8px;
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 5px 10px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 0.8rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.accordion-box:hover .plant-link {
+    opacity: 1;
+}
+
+/* 添加一些过渡效果 */
+.accordion-box {
+    transition: flex-basis 0.5s ease, box-shadow 0.3s ease;
+}
+
+.accordion-box:hover {
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+} 

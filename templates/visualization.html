@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+
+{% block title %}数据可视化 - 中国珍稀濒危植物信息可视化平台{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/visualization.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="visualization-container">
+    <div class="vis-header">
+        <h2>珍稀植物数据可视化分析</h2>
+        <p>通过数据分析和可视化图表，探索中国珍稀濒危植物的分布规律与保护现状</p>
+    </div>
+
+    <!-- 顶部图表区域 -->
+    <div class="charts-row">
+        <div class="chart-card">
+            <h3>保护级别分布</h3>
+            <div id="protection-level-chart" class="chart-area"></div>
+        </div>
+        <div class="chart-card">
+            <h3>物种在不同海拔区间的分布</h3>
+            <div id="altitude-chart" class="chart-area"></div>
+        </div>
+    </div>
+
+
+    <!-- 中间图表区域 -->
+    <div class="charts-row">
+        <div class="chart-card wide-chart">
+            <h3>科属分布情况</h3>
+            <div id="family-chart" class="chart-area"></div>
+        </div>
+    </div>
+
+    <!-- 添加新的自然保护区趋势图表 -->
+    <div class="charts-row">
+        <div class="chart-card wide-chart">
+            <h3>各省自然保护区数量变化趋势(2012-2023)</h3>
+            <div id="protected-area-chart" class="chart-area trend-chart"></div>
+        </div>
+    </div>
+
+    <!-- 底部图表区域 -->
+    <div class="charts-row">
+        <div class="chart-card wide-chart">
+            <h3>植物特征词云</h3>
+            <div id="word-cloud-chart" class="chart-area"></div>
+        </div>
+    </div>
+
+    <!-- 洞察区域 -->
+    <div class="insights-section">
+        <h3>数据洞察</h3>
+        <div class="insights-grid">
+            <div class="insight-card">
+                <h4>保护植物地理集中度</h4>
+                <div class="insight-content"></div>
+            </div>
+            <div class="insight-card">
+                <h4>科属多样性</h4>
+                <div class="insight-content"></div>
+            </div>
+            <div class="insight-card">
+                <h4>濒危程度分析</h4>
+                <div class="insight-content"></div>
+            </div>
+            <div class="insight-card">
+                <h4>海拔分布特征</h4>
+                <div class="insight-content"></div>
+            </div>
+            <div class="insight-card">
+                <h4>政策影响评估</h4>
+                <div class="insight-content"></div>
+            </div>
+            <div class="insight-card">
+                <h4>保护建议</h4>
+                <div class="insight-content"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="visualization-data" style="display:none;">{{ visualization_data|tojson|safe }}</div>
+<script>
+    // 安全地解析JSON数据
+    var visualizationData;
+    try {
+        const dataElement = document.getElementById('visualization-data');
+        visualizationData = JSON.parse(dataElement.textContent || dataElement.innerText);
+    } catch (e) {
+        console.error('JSON解析错误:', e);
+        visualizationData = {
+            levelOne: 0,
+            levelTwo: 0,
+            familyDistribution: [],
+            regionRanking: [],
+            altitudeDistribution: [],
+            wordCloudData: [],
+            dataComparison: {old: {}, new: {}}
+        };
+    }
+    
+    // 数据洞察文本
+    var insightsData = {
+        "geographic_concentration": "{{ insights.geographic_concentration|safe }}",
+        "family_diversity": "{{ insights.family_diversity|safe }}",
+        "endangerment_analysis": "{{ insights.endangerment_analysis|safe }}",
+        "altitude_analysis": "{{ insights.altitude_analysis|safe }}",
+        "policy_impact": "{{ insights.policy_impact|safe }}",
+        "protection_suggestions": "{{ insights.protection_suggestions|safe }}"
+    };
+</script>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts/map/js/china.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts-wordcloud@2.0.0/dist/echarts-wordcloud.min.js"></script>
+<!-- 添加桑基图扩展 -->
+<script src="https://cdn.jsdelivr.net/npm/echarts/dist/extension/dataTool.min.js"></script>
+<script src="{{ url_for('static', filename='js/visualization.js') }}"></script>
+{% endblock %} 

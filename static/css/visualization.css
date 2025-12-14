@@ -1,0 +1,363 @@
+/* 数据可视化页面样式 */
+.visualization-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.vis-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.vis-header h2 {
+    font-size: 2.2rem;
+    color: var(--primary-dark);
+    margin-bottom: 0.5rem;
+}
+
+.vis-header p {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+}
+
+/* 图表行 */
+.charts-row {
+    display: flex;
+    gap: 1.5rem;
+    margin-bottom: 1.5rem;
+    width: 100%;
+}
+
+/* 图表卡片 */
+.chart-card {
+    background-color: white;
+    border-radius: 8px;
+    padding: 1.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    flex: 1;
+    min-width: 0; /* 防止内容溢出 */
+}
+
+.chart-card h3 {
+    color: var(--primary-color);
+    margin-bottom: 1rem;
+    text-align: center;
+    font-size: 1.2rem;
+}
+
+.chart-area {
+    height: 280px;
+    width: 100%;
+}
+
+/* 宽图表卡片，占据整行 */
+.wide-chart {
+    width: 100%;
+}
+
+.wide-chart .chart-area {
+    height: 320px;
+}
+
+/* 数据洞察部分 */
+.insights-section {
+    background-color: white;
+    border-radius: 8px;
+    padding: 2rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    margin-top: 2rem;
+}
+
+.insights-section h3 {
+    color: var(--primary-dark);
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.insights-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 1.5rem;
+}
+
+.insight-card {
+    padding: 1.5rem;
+    background-color: var(--background-light);
+    border-radius: 8px;
+    border-left: 4px solid var(--primary-color);
+}
+
+.insight-card h4 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.insight-content {
+    color: var(--text-dark);
+    line-height: 1.6;
+    font-size: 0.95rem;
+    min-height: 80px; /* 保持卡片高度一致 */
+}
+
+/* 海拔分布图特殊样式 */
+#altitude-chart {
+    background-color: rgba(240, 248, 255, 0.5);
+    background-image: linear-gradient(to bottom, rgba(240, 255, 240, 0.5) 0%, rgba(220, 237, 255, 0.5) 100%);
+    border-radius: 6px;
+}
+
+#altitude-chart .chart-title {
+    font-weight: bold;
+    color: #2e7d32;
+}
+
+#altitude-chart .tooltip {
+    backdrop-filter: blur(4px);
+    border-radius: 4px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+}
+
+/* 词云特殊样式 */
+#word-cloud-chart text:hover {
+    cursor: pointer;
+}
+
+/* 响应式调整 */
+@media (max-width: 992px) {
+    .charts-row {
+        flex-direction: column;
+    }
+    
+    .chart-card {
+        width: 100%;
+    }
+    
+    .chart-area {
+        height: 300px;
+    }
+}
+
+@media (max-width: 768px) {
+    .insights-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .vis-header h2 {
+        font-size: 1.8rem;
+    }
+    
+    .vis-header p {
+        font-size: 1rem;
+    }
+}
+
+/* 删除时间线特殊样式 */
+.timeline-point {
+    cursor: pointer;
+}
+
+.timeline-point:hover {
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.3);
+        opacity: 0.7;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* 增强词云样式 */
+#word-cloud-chart {
+    background: linear-gradient(135deg, #f9fffa 0%, #e6f5e9 50%, #dff0ea 100%);
+    border-radius: 8px;
+    position: relative;
+    box-shadow: inset 0 0 20px rgba(0, 100, 0, 0.05);
+}
+
+#word-cloud-chart::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 8px;
+    background: radial-gradient(circle, rgba(255,255,255,0) 60%, rgba(230,245,233,0.8) 100%);
+    opacity: 0.7;
+    pointer-events: none;
+}
+
+.word-cloud-chart text:hover {
+    filter: brightness(1.2);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.chart-card.wide-chart {
+    transition: all 0.3s ease;
+}
+
+.chart-card.wide-chart:hover {
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    transform: translateY(-3px);
+}
+
+/* 趋势图表特殊样式 */
+.trend-chart {
+    height: 420px; /* 更高一些，以容纳多条折线 */
+}
+
+#protected-area-chart {
+    background-color: rgba(248, 250, 252, 0.8);
+    border-radius: 8px;
+    position: relative;
+}
+
+#protected-area-chart::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 8px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(230,240,250,0.2) 100%);
+    pointer-events: none;
+}
+
+/* 桑基图特殊样式 */
+.sankey-chart {
+    height: 550px;  /* 增加高度以完整显示所有内容 */
+    margin-bottom: 0.5rem;
+    background-color: rgba(245, 252, 248, 0.9);
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 20px rgba(0, 100, 0, 0.15);
+    transition: all 0.3s ease;
+}
+
+.sankey-chart:hover {
+    box-shadow: 0 12px 28px rgba(0, 100, 0, 0.25);
+    transform: translateY(-5px);
+}
+
+/* 让iframe充满整个容器 */
+.sankey-chart iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+/* 移除旧的桑基图样式 */
+.sankey-tooltip {
+    display: none;
+}
+
+/* 为图表说明添加样式 */
+.chart-note {
+    margin-top: 1rem;
+    padding: 0.75rem 1rem;
+    background-color: rgba(230, 245, 233, 0.5);
+    border-left: 4px solid #2E8B57;
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+.chart-note .muted-text {
+    color: #555;
+    margin-bottom: 0.5rem;
+}
+
+.chart-note .plant-list {
+    list-style-type: none;
+    padding-left: 0;
+    margin: 0.5rem 0;
+}
+
+.chart-note .plant-list li {
+    margin-bottom: 0.25rem;
+    padding-left: 1rem;
+    position: relative;
+}
+
+.chart-note .plant-list li:before {
+    content: "•";
+    color: #2E8B57;
+    position: absolute;
+    left: 0;
+}
+
+.chart-note .label {
+    font-weight: bold;
+    color: #006400;
+}
+
+.chart-detail {
+    font-style: italic;
+    color: #2E8B57;
+    margin-top: 0.75rem;
+    font-size: 0.85rem;
+}
+
+/* 当鼠标悬停在说明上时高亮对应内容 */
+.plant-list li:hover {
+    background-color: rgba(230, 245, 233, 0.8);
+    transition: all 0.3s ease;
+}
+
+/* 箱线图样式调整 */
+.chart-card {
+    margin: 20px 0;
+    padding: 20px;
+    background-color: #f5f5f5;
+    border-radius: 10px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.chart-area {
+    width: 100%;
+    height: 400px;
+    margin-top: 20px;
+}
+
+.chart-note {
+    margin-top: 10px;
+    font-size: 14px;
+    color: #888;
+}
+
+.muted-text {
+    color: #aaa;
+}
+
+.chart-note p {
+    margin: 0;
+    font-size: 14px;
+}
+
+.chart-note ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.chart-note ul li {
+    margin-bottom: 5px;
+}
+
+.chart-area.boxplot-chart {
+    text-align: center;
+}

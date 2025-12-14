@@ -1,0 +1,353 @@
+/* 植物目录页面样式 */
+.plants-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+}
+
+.plants-header {
+    text-align: center;
+    margin-bottom: 2.5rem;
+    padding-bottom: 1.5rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.plants-header h2 {
+    color: var(--primary-dark);
+    font-size: 2rem;
+    margin-bottom: 0.75rem;
+}
+
+.plants-header p {
+    color: var(--text-muted);
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* 筛选区域样式 */
+.filter-section {
+    background-color: var(--background-white);
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.search-box {
+    display: flex;
+    flex: 1;
+    min-width: 280px;
+    position: relative;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-size: 0.95rem;
+    transition: all 0.3s ease;
+}
+
+.search-box input:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(46, 125, 50, 0.2);
+}
+
+.search-box button {
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: var(--primary-color);
+    cursor: pointer;
+}
+
+.search-box button:hover {
+    color: var(--primary-dark);
+}
+
+.filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.filter-group {
+    display: flex;
+    align-items: center;
+    margin-right: 1rem;
+}
+
+.filter-group label {
+    font-weight: 500;
+    margin-right: 0.5rem;
+    white-space: nowrap;
+}
+
+.filter-group select {
+    padding: 0.65rem 1rem;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    background-color: var(--background-white);
+    font-size: 0.95rem;
+    min-width: 150px;
+    color: var(--text-dark);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-group select:focus {
+    outline: none;
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 2px rgba(46, 125, 50, 0.2);
+}
+
+/* 植物列表表格样式 */
+.plants-list {
+    overflow-x: auto;
+    background-color: var(--background-white);
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    margin-bottom: 2rem;
+}
+
+#plants-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+#plants-table th, 
+#plants-table td {
+    padding: 1rem;
+    text-align: left;
+    border-bottom: 1px solid var(--border-color);
+}
+
+#plants-table th {
+    background-color: rgba(46, 125, 50, 0.08);
+    font-weight: 600;
+    color: var(--primary-dark);
+    white-space: nowrap;
+}
+
+#plants-table tr:last-child td {
+    border-bottom: none;
+}
+
+#plants-table tr:hover {
+    background-color: rgba(46, 125, 50, 0.04);
+}
+
+.protection-level {
+    font-weight: 500;
+    padding: 0.25rem 0.5rem;
+    border-radius: 4px;
+    display: inline-block;
+    text-align: center;
+}
+
+.level-Ⅰ级 {
+    background-color: rgba(220, 53, 69, 0.1);
+    color: #dc3545;
+}
+
+.level-Ⅱ级 {
+    background-color: rgba(255, 179, 0, 0.1);
+    color: #cc7a00;
+}
+
+.detail-link {
+    display: inline-block;
+    padding: 0.4rem 0.75rem;
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    border-radius: 4px;
+    font-size: 0.85rem;
+    transition: all 0.3s ease;
+}
+
+.detail-link:hover {
+    background-color: var(--primary-dark);
+    color: var(--text-light);
+    transform: translateY(-1px);
+}
+
+/* 分页控件样式 */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 2rem;
+}
+
+.page-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    background-color: var(--background-white);
+    color: var(--text-dark);
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    min-width: 40px;
+    height: 40px;
+}
+
+.page-link.number-page {
+    width: 40px;
+    padding: 0;
+    border-radius: 50%;
+}
+
+.page-link:hover {
+    background-color: var(--primary-light);
+    color: var(--text-light);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+}
+
+.page-link.active {
+    background-color: var(--primary-color);
+    color: var(--text-light);
+}
+
+/* 植物卡片视图（可选切换） */
+.view-toggle {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 1rem;
+}
+
+.view-btn {
+    background: none;
+    border: none;
+    padding: 0.5rem;
+    margin-left: 0.5rem;
+    cursor: pointer;
+    color: var(--text-muted);
+    border-radius: 4px;
+}
+
+.view-btn.active {
+    color: var(--primary-color);
+    background-color: rgba(46, 125, 50, 0.1);
+}
+
+.plants-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+    display: none; /* 默认隐藏 */
+}
+
+.plant-card {
+    background-color: var(--background-white);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.plant-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1);
+}
+
+.plant-card-img {
+    position: relative;
+}
+
+.plant-card-img::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(46, 125, 50, 0.1);
+    z-index: 0;
+}
+
+.plant-card-img img {
+    position: relative;
+    z-index: 1;
+}
+
+.plant-card-content {
+    padding: 1rem;
+}
+
+.plant-card-title {
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--primary-dark);
+}
+
+.plant-card-latin {
+    font-style: italic;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 0.75rem;
+}
+
+.plant-card-family {
+    font-size: 0.9rem;
+    margin-bottom: 0.5rem;
+}
+
+.plant-card-level {
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+}
+
+.plant-card-link {
+    display: block;
+    text-align: center;
+    padding: 0.6rem;
+    background-color: var(--primary-color);
+    color: var(--text-light);
+    border-radius: 4px;
+    font-weight: 500;
+    transition: background-color 0.3s ease;
+}
+
+.plant-card-link:hover {
+    background-color: var(--primary-dark);
+    color: var(--text-light);
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .filter-section {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .search-box, 
+    .filters {
+        width: 100%;
+    }
+    
+    .filter-group {
+        width: 100%;
+        margin-right: 0;
+        margin-bottom: 0.75rem;
+    }
+    
+    .plants-grid {
+        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    }
+} 

@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block title %}服务器错误 - 中国珍稀濒危植物信息可视化平台{% endblock %}
+
+{% block content %}
+<div class="error-container">
+    <div class="error-content">
+        <h1>500</h1>
+        <h2>服务器内部错误</h2>
+        <p>抱歉，服务器出现了问题。我们正在努力修复中。</p>
+        <a href="{{ url_for('index') }}" class="btn-primary">返回首页</a>
+    </div>
+</div>
+{% endblock %} 

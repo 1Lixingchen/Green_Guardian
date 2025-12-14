@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+
+{% block title %}{{ plant.chinese_name }} - 中国珍稀濒危植物信息可视化平台{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/plant_detail.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="plant-detail-container">
+    <div class="breadcrumb">
+        <a href="{{ url_for('index') }}">首页</a> &gt;
+        <a href="{{ url_for('plants') }}">植物目录</a> &gt;
+        <span>{{ plant.chinese_name }}</span>
+    </div>
+
+    <div class="plant-header">
+        <h2>{{ plant.chinese_name }}</h2>
+        <div class="plant-subheader">
+            <p class="latin-name"><em>{{ plant.latin_name }}</em></p>
+            <span class="protection-badge level-{{ plant.protection_level }}">{{ plant.protection_level }}级保护植物</span>
+        </div>
+    </div>
+
+    <div class="plant-content">
+        <div class="plant-image-gallery">
+            <div class="main-image">
+                <img src="{{ plant.photo or url_for('static', filename='images/plant-placeholder.jpg') }}" 
+                     alt="{{ plant.chinese_name }}" id="main-plant-image">
+            </div>
+            {% if plant_images %}
+            <div class="thumbnail-gallery">
+                {% for image in plant_images %}
+                <div class="thumbnail">
+                    <img src="{{ image.url }}" alt="{{ plant.chinese_name }}" 
+                         onclick="changeMainImage('{{ image.url }}')">
+                </div>
+                {% endfor %}
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="plant-info-card">
+            <h3>基本信息</h3>
+            <table class="info-table">
+                <tr>
+                    <th>中文名称</th>
+                    <td>{{ plant.chinese_name }}</td>
+                </tr>
+                <tr>
+                    <th>拉丁名</th>
+                    <td><em>{{ plant.latin_name }}</em></td>
+                </tr>
+                <tr>
+                    <th>科属</th>
+                    <td>{{ plant.family }}</td>
+                </tr>
+                <tr>
+                    <th>保护级别</th>
+                    <td>{{ plant.protection_level }}</td>
+                </tr>
+                <tr>
+                    <th>海拔范围</th>
+                    <td>{{ plant.altitude or '暂无数据' }}</td>
+                </tr>
+                {% if plant.detail_url %}
+                <tr>
+                    <th>详情链接</th>
+                    <td><a href="{{ plant.detail_url }}" target="_blank">查看外部资源</a></td>
+                </tr>
+                {% endif %}
+            </table>
+        </div>
+    </div>
+
+    <div class="plant-details-section">
+        <div class="detail-tabs">
+            <button class="tab-btn active" data-tab="morphology">形态特征</button>
+            <button class="tab-btn" data-tab="habitat">生长环境</button>
+            <button class="tab-btn" data-tab="distribution">地理分布</button>
+        </div>
+
+        <div class="tab-content">
+            <div id="morphology" class="tab-pane active">
+                <h3>形态特征</h3>
+                {% if plant.morphology %}
+                <p>{{ plant.morphology|safe }}</p>
+                {% else %}
+                <p class="no-data">暂无该植物形态特征相关数据</p>
+                {% endif %}
+            </div>
+
+            <div id="habitat" class="tab-pane">
+                <h3>生长环境</h3>
+                {% if plant.habitat %}
+                <p>{{ plant.habitat|safe }}</p>
+                {% else %}
+                <p class="no-data">暂无该植物生长环境相关数据</p>
+                {% endif %}
+            </div>
+
+            <div id="distribution" class="tab-pane">
+                <h3>地理分布</h3>
+                <div class="distribution-content">
+                    <div class="distribution-text">
+                        {% if plant.distribution %}
+                        <p>{{ plant.distribution|safe }}</p>
+                        
+                        <!-- 添加分布区域标签列表 -->
+
+                        {% else %}
+                        <p class="no-data">暂无该植物地理分布相关数据</p>
+                        {% endif %}
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {% if related_plants %}
+    <div class="related-plants">
+        <h3>相关植物推荐</h3>
+        <div class="related-plants-grid">
+            {% for related in related_plants %}
+            <div class="related-plant-card">
+                <img src="{{ related.photo or url_for('static', filename='images/plant-placeholder.jpg') }}" 
+                     alt="{{ related.chinese_name }}">
+                <div class="related-plant-info">
+                    <h4>{{ related.chinese_name }}</h4>
+                    <p>{{ related.family }}</p>
+                    <a href="{{ url_for('plant_detail', plant_id=related.id) }}">查看详情</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/echarts/map/js/china.js"></script>
+<script src="{{ url_for('static', filename='js/plant_detail.js') }}"></script>
+{% endblock %} 

@@ -1,0 +1,134 @@
+{% extends "base.html" %}
+
+{% block title %}关于平台 - 中国珍稀濒危植物信息可视化平台{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{{ url_for('static', filename='css/about.css') }}">
+{% endblock %}
+
+{% block content %}
+<div class="about-container">
+    <div class="about-header">
+        <h2>关于平台</h2>
+        <p>了解中国珍稀濒危植物信息可视化平台的使命、数据来源与团队</p>
+    </div>
+
+    <div class="about-section" id="mission">
+        <h3>我们的使命</h3>
+        <div class="mission-content">
+            <div class="mission-text">
+                <p>中国濒危植物全息数据库与可视化系统致力于通过数据可视化和信息整合，提高公众对中国珍稀濒危植物的认知和保护意识。我们希望：</p>
+                <ul>
+                    <li>整合并展示中国珍稀濒危植物的全面信息</li>
+                    <li>通过直观的数据可视化呈现，帮助公众理解植物多样性保护的重要性</li>
+                    <li>为科研工作者、教育工作者和保护机构提供便捷的数据查询和分析工具</li>
+                    <li>促进公众参与生物多样性保护工作</li>
+                </ul>
+            </div>
+            <div class="mission-image">
+                <img src="{{ url_for('static', filename='images/about-mission.jpg') }}" alt="保护珍稀植物">
+            </div>
+        </div>
+    </div>
+
+    <div class="about-section" id="data-source">
+        <h3>数据来源</h3>
+        <p>本平台的数据主要来源于《国家重点保护植物名录》以及相关科研文献和资料。我们致力于提供准确、全面的植物信息，包括：</p>
+        <ul>
+            <li>植物的基本分类信息（中文名、拉丁名、科属等）</li>
+            <li>保护级别（国家一级或二级保护）</li>
+            <li>形态特征与生长环境</li>
+            <li>地理分布范围</li>
+            <li>生态习性和保护状况</li>
+        </ul>
+        <p>数据将定期更新，以确保信息的准确性和时效性。如发现任何错误或有新信息补充，欢迎联系我们。</p>
+    </div>
+
+    <div class="about-section" id="platform-features">
+        <h3>平台特色</h3>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">🔍</div>
+                <h4>全面的植物目录</h4>
+                <p>收录国家重点保护植物名录中的珍稀濒危植物，提供详细信息查询</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📊</div>
+                <h4>数据可视化分析</h4>
+                <p>通过各类图表和统计数据，直观展示植物多样性保护状况</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🗺️</div>
+                <h4>地理分布地图</h4>
+                <p>展示各种珍稀植物在中国各地区的分布情况</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📱</div>
+                <h4>响应式设计</h4>
+                <p>支持不同设备访问，提供良好的用户体验</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="about-section" id="team">
+        <h3>开发团队</h3>
+        <div class="team-grid">
+            <div class="team-member">
+                <img src="{{ url_for('static', filename='images/team/lzh_picture.png') }}" alt="团队成员">
+                <h4>李哲辉</h4>
+                <p>全栈开发工程师</p>
+            </div>
+            <div class="team-member">
+                <img src="{{ url_for('static', filename='images/team/teacher_geng.png') }}" alt="团队成员">
+                <h4>耿艳兵</h4>
+                <p>指导老师</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="about-section" id="contact">
+        <h3>联系我们</h3>
+        <p>如有任何问题、建议或合作意向，欢迎通过以下方式与我们联系：</p>
+        <div class="contact-info">
+            <div class="contact-item">
+                <div class="contact-icon">📧</div>
+                <div class="contact-detail">
+                    <h4>电子邮件</h4>
+                    <p>2543348620@qq.com</p>
+                </div>
+            </div>
+            <div class="contact-item">
+                <div class="contact-icon">📞</div>
+                <div class="contact-detail">
+                    <h4>联系电话</h4>
+                    <p>+86 19213562297</p>
+                </div>
+            </div>
+        </div>
+        <div class="contact-form">
+            <h4>留言反馈</h4>
+            <form action="{{ url_for('submit_feedback') }}" method="post">
+                <div class="form-group">
+                    <label for="name">您的姓名</label>
+                    <input type="text" id="name" name="name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">电子邮箱</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="message">留言内容</label>
+                    <textarea id="message" name="message" rows="5" required></textarea>
+                </div>
+                <button type="submit" class="btn-submit">提交留言</button>
+            </form>
+        </div>
+    </div>
+
+    <div class="about-section" id="copyright">
+        <h3>版权声明</h3>
+        <p>本平台内容仅供学习和科研参考，未经许可不得用于商业用途。植物图片版权归原作者所有。</p>
+        <p>© 2025 中国珍稀濒危植物信息可视化平台 保留所有权利</p>
+    </div>
+</div>
+{% endblock %} 
